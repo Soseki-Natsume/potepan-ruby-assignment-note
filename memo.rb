@@ -1,12 +1,16 @@
 require "csv"   # CSVライブラリを読み込み
 
 END_PROMPT_MSG = "終了する時は ctrl+d を押してください"
+isSeletedType = false
 
-puts "1 → 新規でメモを作成する / 2 → 既存のメモを編集する"
-memo_type = gets.to_i   # ユーザーの入力値を整数に変換
-
-if memo_type != 1 && memo_type != 2
-  return puts "不正な値です。終了します。"
+while !isSeletedType
+    puts "1 → 新規でメモを作成する / 2 → 既存のメモを編集する"
+    memo_type = gets.to_i   # ユーザーの入力値を整数に変換
+    if memo_type == 1 || memo_type == 2
+        isSeletedType = true
+    else
+        puts "不正な値です。再入力してください。"
+    end
 end
 
 puts "拡張子を除いたファイルを入力してください"
